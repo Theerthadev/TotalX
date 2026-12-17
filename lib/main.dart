@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_example/providers/user_provider.dart';
 import 'package:flutter_example/screens/splash_screen.dart';
 import 'package:flutter_example/services/splash_service.dart';
 import 'package:provider/provider.dart';
@@ -17,6 +18,7 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => LoginService()),
+        ChangeNotifierProvider(create: (_) => UserProvider()),
       ],
       child: MyApp(firebaseError: firebaseError),
     ),
