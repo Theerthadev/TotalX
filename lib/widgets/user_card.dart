@@ -16,10 +16,16 @@ class UserCard extends StatelessWidget {
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 
+  ImageProvider? _resolveAvatarImage(String? path) {
+    if (path == null || path.isEmpty) return null;
+    if (path.startsWith('assets/')) return AssetImage(path);
+    if (File(path).existsSync()) return FileImage(File(path));
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bool hasImage =
-        user.imagePath != null && File(user.imagePath!).existsSync();
+    final ImageProvider? avatarImage = _resolveAvatarImage(user.imagePath);
 
     return Container(
       height: 76,
@@ -40,8 +46,8 @@ class UserCard extends StatelessWidget {
           CircleAvatar(
             radius: 26,
             backgroundColor: const Color(0xFFE8EEF5),
-            backgroundImage: hasImage ? FileImage(File(user.imagePath!)) : null,
-            child: hasImage
+            backgroundImage: avatarImage,
+            child: avatarImage != null
                 ? null
                 : Text(
                     getInitials(user.name),

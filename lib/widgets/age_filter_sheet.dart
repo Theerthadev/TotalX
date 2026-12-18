@@ -35,7 +35,7 @@ class AgeFilterSheet extends StatelessWidget {
               },
             ),
             FilterOptionTile(
-              label: 'Age: Elder (Above 60)',
+              label: 'Age: Below 25',
               selected: selectedFilter == AgeFilter.older,
               onTap: () {
                 context.read<UserProvider>().filterByAge(AgeFilter.older);
@@ -43,7 +43,7 @@ class AgeFilterSheet extends StatelessWidget {
               },
             ),
             FilterOptionTile(
-              label: 'Age: Younger (Below 60)',
+              label: 'Age: Above 25',
               selected: selectedFilter == AgeFilter.younger,
               onTap: () {
                 context.read<UserProvider>().filterByAge(AgeFilter.younger);

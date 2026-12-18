@@ -5,13 +5,48 @@ enum AgeFilter { all, older, younger }
 
 class UserProvider extends ChangeNotifier {
   List<UserModel> userList = [
-    const UserModel(id: '1', name: 'Martin Dokidis', age: 34),
-    const UserModel(id: '2', name: 'Marilyn Rosser', age: 65),
-    const UserModel(id: '3', name: 'Cristofer Lipshutz', age: 28),
-    const UserModel(id: '4', name: 'Wilson Botosh', age: 72),
-    const UserModel(id: '5', name: 'Anika Saris', age: 34),
-    const UserModel(id: '6', name: 'Phillip Gouse', age: 62),
-    const UserModel(id: '7', name: 'Wilson Bergson', age: 25),
+    const UserModel(
+      id: '1',
+      name: 'Martin Dokidis',
+      age: 34,
+      imagePath: 'assets/images/image7.png',
+    ),
+    const UserModel(
+      id: '2',
+      name: 'Marilyn Rosser',
+      age: 65,
+      imagePath: 'assets/images/image1.png',
+    ),
+    const UserModel(
+      id: '3',
+      name: 'Cristofer Lipshutz',
+      age: 28,
+      imagePath: 'assets/images/image2.png',
+    ),
+    const UserModel(
+      id: '4',
+      name: 'Wilson Botosh',
+      age: 72,
+      imagePath: 'assets/images/image3.png',
+    ),
+    const UserModel(
+      id: '5',
+      name: 'Anika Saris',
+      age: 34,
+      imagePath: 'assets/images/image4.png',
+    ),
+    const UserModel(
+      id: '6',
+      name: 'Phillip Gouse',
+      age: 62,
+      imagePath: 'assets/images/image5.png',
+    ),
+    const UserModel(
+      id: '7',
+      name: 'Wilson Bergson',
+      age: 25,
+      imagePath: 'assets/images/image6.png',
+    ),
   ];
 
   String searchText = '';
@@ -49,11 +84,7 @@ class UserProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void addUser({
-    required String name,
-    required int age,
-    String? imagePath,
-  }) {
+  void addUser({required String name, required int age, String? imagePath}) {
     final newUser = UserModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       name: name.trim(),
