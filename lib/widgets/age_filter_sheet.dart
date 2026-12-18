@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_example/providers/user_provider.dart';
+import 'package:flutter_example/services/user_service.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -8,7 +8,7 @@ class AgeFilterSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selectedFilter = context.watch<UserProvider>().selectedAgeFilter;
+    final selectedFilter = context.watch<UserService>().selectedAgeFilter;
 
     return SafeArea(
       child: Padding(
@@ -30,7 +30,7 @@ class AgeFilterSheet extends StatelessWidget {
               label: 'All',
               selected: selectedFilter == AgeFilter.all,
               onTap: () {
-                context.read<UserProvider>().filterByAge(AgeFilter.all);
+                context.read<UserService>().filterByAge(AgeFilter.all);
                 Navigator.pop(context);
               },
             ),
@@ -38,7 +38,7 @@ class AgeFilterSheet extends StatelessWidget {
               label: 'Age: Below 25',
               selected: selectedFilter == AgeFilter.older,
               onTap: () {
-                context.read<UserProvider>().filterByAge(AgeFilter.older);
+                context.read<UserService>().filterByAge(AgeFilter.older);
                 Navigator.pop(context);
               },
             ),
@@ -46,7 +46,7 @@ class AgeFilterSheet extends StatelessWidget {
               label: 'Age: Above 25',
               selected: selectedFilter == AgeFilter.younger,
               onTap: () {
-                context.read<UserProvider>().filterByAge(AgeFilter.younger);
+                context.read<UserService>().filterByAge(AgeFilter.younger);
                 Navigator.pop(context);
               },
             ),

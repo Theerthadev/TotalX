@@ -3,7 +3,7 @@ import 'package:flutter_example/models/user_model.dart';
 
 enum AgeFilter { all, older, younger }
 
-class UserProvider extends ChangeNotifier {
+class UserService extends ChangeNotifier {
   List<UserModel> userList = [
     const UserModel(
       id: '1',

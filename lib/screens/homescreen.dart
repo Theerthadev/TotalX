@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_example/providers/user_provider.dart';
+import 'package:flutter_example/services/user_service.dart';
 import 'package:flutter_example/widgets/add_user_dialog.dart';
 import 'package:flutter_example/widgets/age_filter_sheet.dart';
 import 'package:flutter_example/widgets/user_card.dart';
@@ -29,7 +29,7 @@ class Homescreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final users = context.watch<UserProvider>().filteredUsers;
+    final users = context.watch<UserService>().filteredUsers;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
@@ -82,7 +82,7 @@ class Homescreen extends StatelessWidget {
                     ),
                     child: TextField(
                       onChanged: (value) {
-                        context.read<UserProvider>().searchUsers(value);
+                        context.read<UserService>().searchUsers(value);
                       },
                       style: GoogleFonts.montserrat(
                         fontSize: 13,

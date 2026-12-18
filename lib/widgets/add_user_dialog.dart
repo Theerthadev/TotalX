@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_example/providers/user_provider.dart';
+import 'package:flutter_example/services/user_service.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -88,11 +88,11 @@ class AddUserDialogState extends State<AddUserDialog> {
   void saveUser() {
     if (!(formKey.currentState?.validate() ?? false)) return;
 
-    context.read<UserProvider>().addUser(
-          name: nameController.text,
-          age: int.parse(ageController.text.trim()),
-          imagePath: selectedImagePath,
-        );
+    context.read<UserService>().addUser(
+      name: nameController.text,
+      age: int.parse(ageController.text.trim()),
+      imagePath: selectedImagePath,
+    );
     Navigator.of(context).pop();
   }
 
